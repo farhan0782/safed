@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MY LOVE LOCK 💖</title>
+    <style>
+        :root {
+            --card-bg: rgba(255, 255, 255, 0.90);
+            --primary-pink: #ff6b8b;
+            --hover-pink: #ff477e;
+            --text-color: #4a4a4a;
+        }
+
+        /* Pure mobile friendly layout - no double screens */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100dvh; /* Dynamic viewport height for modern mobile browsers */
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            transition: background-image 0.8s ease-in-out;
+            background-image: url('http://googleusercontent.com/image_collection/image_retrieval/5697250737254879161_0');
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255, 238, 242, 0.25);
+            z-index: 1;
+        }
+
+        /* Clean fixed single card layout */
+        .container {
+            background: var(--card-bg);
+            padding: 25px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 107, 139, 0.3);
+            text-align: center;
+            max-width: 400px;
+            width: 85%;
+            z-index: 10;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            box-sizing: border-box;
+            max-height: 90dvh;
+            overflow-y: auto;
+        }
+
+        h2 {
+            color: var(--primary-pink);
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        input[type="password"] {
+            width: 85%;
+            padding: 12px;
+            border: 2px solid #ffccd5;
+            border-radius: 25px;
+            outline: none;
+            text-align: center;
+            font-size: 16px;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: var(--primary-pink);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background 0.3s;
+            touch-action: manipulation;
+        }
+
+        button:hover {
+            background-color: var(--hover-pink);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 25px;
+            min-height: 50px;
+        }
+
+        /* Controlled runaway button state */
+        .runaway-no {
+            background-color: #95a5a6;
+            z-index: 15;
+            transition: transform 0.12s ease-out;
+            position: relative;
+        }
+
+        /* Responsive overlays for alerts */
+        .custom-overlay {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 85%;
+            max-width: 380px;
+            font-size: 20px;
+            line-height: 1.5;
+            font-weight: bold;
+            text-align: center;
+            color: white;
+            background: rgba(255, 107, 139, 0.98);
+            padding: 25px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            z-index: 100;
+            opacity: 0;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s;
+            box-sizing: border-box;
+        }
+
+        .custom-overlay.active {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        .birthday-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-pink);
+            margin-bottom: 15px;
+        }
+
+        .wishes-box {
+            text-align: left;
+            background: rgba(255, 245, 247, 0.93);
+            padding: 15px;
+            border-radius: 15px;
+            border-left: 5px solid var(--primary-pink);
+            font-size: 14px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .wishes-box p {
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
+        .wishes-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105dvh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PHASE 1: MY LOVE LOCK -->
+    <div id="phase-lock" class="container">
+        <h2>💖 MY LOVE LOCK 💖</h2>
+        <p>Enter the passcode to enter my heart:</p>
+        <input type="password" id="password-input" placeholder="••••" inputmode="numeric">
+        <br>
+        <button onclick="checkPassword()">Unlock</button>
+        <p id="error-msg" style="color: #e74c3c; font-size: 15px; margin-top: 15px; display: none; font-weight: bold;">
+            oops chanda you broke my heart 💔😭💔
+        </p>
+    </div>
+
+    <!-- PHASE 2: Do You Love Me chanda? -->
+    <div id="phase-love" class="container hidden">
+        <h2>Do You Love Me chanda? 🥺💕</h2>
+        <div class="btn-group">
+            <button onclick="triggerLoveYes()">Yes</button>
+            <button id="no-btn-1" class="runaway-no" onmouseover="moveNo('no-btn-1')" onclick="moveNo('no-btn-1')" ontouchstart="moveNo('no-btn-1')">No</button>
+        </div>
+    </div>
+
+    <!-- PHASE 3: WILL YOU BE MINE CHANDAA FOREVER? -->
+    <div id="phase-mine" class="container hidden">
+        <h2>WILL YOU BE MINE CHANDAA FOREVER? 🥹💍❤️😭</h2>
+        <div class="btn-group">
+            <button onclick="triggerMineYes()">Yes</button>
+            <button id="no-btn-2" class="runaway-no" onmouseover="moveNo('no-btn-2')" onclick="moveNo('no-btn-2')" ontouchstart="moveNo('no-btn-2')">No</button>
+        </div>
+    </div>
+
+    <!-- PHASE 4: THE HUMBLE HUSBAND QUESTION -->
+    <div id="phase-husband" class="container hidden">
+        <h2>Will you accept this humble husband, your very own "joru ka gulam"? 🙇‍♂️💖💍</h2>
+        <div class="btn-group">
+            <button onclick="triggerHusbandYes()">Yes</button>
+            <button id="no-btn-3" class="runaway-no" onmouseover="moveNo('no-btn-3')" onclick="moveNo('no-btn-3')" ontouchstart="moveNo('no-btn-3')">No</button>
+        </div>
+    </div>
+
+    <!-- PHASE 5: Final Birthday Wishes Slide -->
+    <div id="phase-birthday" class="container hidden">
+        <div class="birthday-title">HAPPY BIRTHDAY CHANDAA ❤️🎂</div>
+        <div class="wishes-box">
+            <p>Aaj ka din mere liye duniya ke sab se khoobsurat dinon mein se ek hai, kyun ke aaj woh shakhs paida hua tha jis ne meri zindagi ko mohabbat, sukoon aur khushiyon se bhar diya. 🌸✨</p>
+            
+            <p>Tum sirf meri wife nahi ho, tum meri best friend, meri himmat, meri khushi aur meri duniya ho. 🫂❤️ Tumhare saath guzara hua har lamha mere liye ek khoobsurat yaad hai. Tumhari muskurahat mera sukoon hai aur tumhari khushi meri sab se badi dua. 🤲🏼🌹</p>
+            
+            <p>Main shukarguzar hoon ke Allah ne mujhe tum jaisa humsafar diya. 🕋💞 Main wada karta hoon ke har khushi aur har mushkil mein tumhara saath dunga, tumhara haath kabhi nahi chhorunga aur tumse har roz pehle se zyada mohabbat karunga. 💍♾️</p>
+            
+            <p style="text-align: center; font-weight: bold; color: var(--primary-pink); font-size: 15px; margin: 10px 0;">Meri zindagi ki sab se khoobsurat kahani tum ho. ❤️📖</p>
+            
+            <p style="text-align: center; font-size: 13px; font-weight: 500; margin-bottom: 0;">Happy Birthday, my love. Allah tumhein hamesha khush, sehatmand aur kamyab rakhe. I love you more than words can ever express. 🌹✨🌾🕺🌸</p>
+        </div>
+    </div>
+
+    <!-- Smart Overlays inside single screen loop -->
+    <div id="overlay-love" class="custom-overlay">YES I WON ALHAMDULILAH 🕺🏆✨🔥</div>
+    <div id="overlay-mine" class="custom-overlay" style="font-size: 40px;">✨ Inshallah ✨</div>
+    <div id="overlay-husband" class="custom-overlay" style="font-size: 16px;">Dear Chandaa mmain wada krta hu ky mai hamesha apsy muhabbat krunga,apki qadar krunga,aur poori zindagi apky chehre pr smile line ki puri koshish krta rahu ga ❤️🥹✨🤞🏼</div>
+
+    <script>
+        const CORRECT_PASSWORD = "2005";
+
+        const backgrounds = [
+            "http://googleusercontent.com/image_collection/image_retrieval/5697250737254879161_0", 
+            "http://googleusercontent.com/image_collection/image_retrieval/5697250737254879161_1", 
+            "http://googleusercontent.com/image_collection/image_retrieval/5697250737254879161_2", 
+            "us.jpg", 
+            "us.jpg"
+        ];
+
+        function changeBackground(index) {
+            document.body.style.backgroundImage = `url('${backgrounds[index]}')`;
+        }
+
+        function checkPassword() {
+            const userInput = document.getElementById('password-input').value;
+            const errorMsg = document.getElementById('error-msg');
+
+            if (userInput === CORRECT_PASSWORD) {
+                document.getElementById('phase-lock').classList.add('hidden');
+                document.getElementById('phase-love').classList.remove('hidden');
+                changeBackground(1);
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        }
+
+        // Fixed Runaway Logic: Always stays inside visible window bounds
+        function moveNo(buttonId) {
+            const noBtn = document.getElementById(buttonId);
+            const btnWidth = noBtn.offsetWidth || 80;
+            const btnHeight = noBtn.offsetHeight || 40;
+
+            // Strict viewport restriction calculations
+            const maxX = window.innerWidth - btnWidth - 20;
+            const maxY = window.innerHeight - btnHeight - 20;
+
+            const randomX = Math.max(20, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(20, Math.floor(Math.random() * maxY));
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = '0px';
+            noBtn.style.top = '0px';
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+
+        function playHurrahSound() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const notes = [261.63, 329.63, 392.00, 523.25, 659.25]; 
+                notes.forEach((freq, index) => {
+                    setTimeout(() => {
+                        let osc = ctx.createOscillator();
+                        let gain = ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                        gain.gain.setValueAtTime(0.3, ctx.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start();
+                        osc.stop(ctx.currentTime + 0.4);
+                    }, index * 80);
+                });
+            } catch(e) {}
+        }
+
+        function spawnParticles(emojiArray, count) {
+            for(let i = 0; i < count; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.textContent = emojiArray[Math.floor(Math.random() * emojiArray.length)];
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.fontSize = (Math.random() * 15 + 18) + 'px';
+                p.style.animationDuration = (Math.random() * 1.8 + 1.2) + 's';
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 3000);
+            }
+        }
+
+        function startHeartRain() {
+            setInterval(() => {
+                spawnParticles(['❤️', '💖', '💕', '🌹', '🌸', '✨'], 2);
+            }, 350);
+        }
+
+        function triggerLoveYes() {
+            playHurrahSound();
+            spawnParticles(['🎉', '🥳', '✨', '🎈'], 40);
+            
+            const pop = document.getElementById('overlay-love');
+            pop.classList.add('active');
+
+            setTimeout(() => {
+                pop.classList.remove('active');
+                document.getElementById('phase-love').classList.add('hidden');
+                document.getElementById('phase-mine').classList.remove('hidden');
+                changeBackground(2);
+            }, 6000);
+        }
+
+        function triggerMineYes() {
+            spawnParticles(['❤️', '💖', '💕', '✨'], 45);
+            
+            const pop = document.getElementById('overlay-mine');
+            pop.classList.add('active');
+
+            setTimeout(() => {
+                pop.classList.remove('active');
+                document.getElementById('phase-mine').classList.add('hidden');
+                document.getElementById('phase-husband').classList.remove('hidden');
+                changeBackground(3); 
+            }, 10000);
+        }
+
+        function triggerHusbandYes() {
+            spawnParticles(['❤️', '💖', '🥰', '💍', '✨'], 50);
+            
+            const pop = document.getElementById('overlay-husband');
+            pop.classList.add('active');
+
+            setTimeout(() => {
+                pop.classList.remove('active');
+                document.getElementById('phase-husband').classList.add('hidden');
+                document.getElementById('phase-birthday').classList.remove('hidden');
+                changeBackground(4); 
+                startHeartRain();    
+            }, 15000);
+        }
+    </script>
+</body>
+</html>
